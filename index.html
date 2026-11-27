@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="tt">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>С Днём матери!</title>
+<title>Әниләр көне белән!</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -24,7 +24,7 @@
     cursor: pointer;
     transition: transform 0.3s ease;
     z-index: 10;
-    margin-top: 160px; /* Даем больше места сверху для длинного письма */
+    margin-top: 150px; 
   }
   .envelope-wrapper:active { transform: scale(0.97); }
   .envelope-wrapper.opened { pointer-events: none; }
@@ -38,49 +38,34 @@
     box-shadow: 0 15px 40px rgba(200, 120, 150, 0.35);
   }
 
-  /* Письмо */
   .letter {
     position: absolute;
     left: 50%;
     bottom: 10px;
     transform: translateX(-50%);
-    width: 280px;
+    width: 280px; 
     background: #fffdf8;
     border-radius: 6px;
     padding: 15px 18px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.1);
     text-align: center;
-    z-index: 2; /* Под карманом */
-
-    /* Начальное состояние: спрятано */
-    height: 80px;
-    overflow: hidden;
-    opacity: 0;
-    transition: transform 1s cubic-bezier(0.25, 1, 0.5, 1),
-                bottom 1s cubic-bezier(0.25, 1, 0.5, 1),
-                height 0.8s ease-in-out 0.8s, /* Высота меняется с задержкой */
-                opacity 0.4s ease;
+    z-index: 2;
+    transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1), bottom 1.2s cubic-bezier(0.25, 1, 0.5, 1);
   }
+  
+  .opened .letter { bottom: 130px; }
 
-  /* При открытии: выезжает вверх и становится видимым */
-  .opened .letter {
-    bottom: 150px;
-    opacity: 1;
-    height: 340px; /* Вся высота письма открывается */
-  }
-
-  .letter h1 { font-size: 16px; color: #c2577a; margin-bottom: 8px; }
-  .letter p {
-    font-size: 11px;
-    line-height: 1.5;
-    color: #5a3c44;
-    margin-bottom: 8px;
+  .letter h1 { font-size: 17px; color: #c2577a; margin-bottom: 10px; }
+  .letter p { 
+    font-size: 11px; /* Чуть уменьшили, так как текст на татарском длиннее */
+    line-height: 1.5; 
+    color: #5a3c44; 
+    margin-bottom: 8px; 
     text-align: justify;
     text-align-last: center;
   }
-  .letter .heart { font-size: 16px; margin-top: 2px; }
+  .letter .heart { font-size: 18px; margin-top: 2px; }
 
-  /* Карман */
   .pocket {
     position: absolute;
     bottom: 0; left: 0;
@@ -91,14 +76,13 @@
     clip-path: polygon(0 0, 50% 40%, 100% 0, 100% 100%, 0 100%);
   }
 
-  /* Клапан */
   .flap {
     position: absolute;
     top: 0; left: 0;
     width: 0; height: 0;
     border-left: 150px solid transparent;
     border-right: 150px solid transparent;
-    border-top: 120px solid #f4c2d4;
+    border-top: 120px solid #f4c2d4; 
     border-radius: 8px 8px 0 0;
     transform-origin: top;
     transition: transform 0.8s ease;
@@ -106,14 +90,13 @@
   }
   .opened .flap { transform: rotateX(180deg); z-index: 1; }
 
-  /* Печать */
   .seal {
     position: absolute;
     left: 50%;
     top: 100px;
     transform: translateX(-50%);
-    width: 50px;
-    height: 50px;
+    width: 56px;
+    height: 56px;
     background: radial-gradient(circle at 35% 35%, #e88aa8, #c2577a);
     border-radius: 50%;
     z-index: 5;
@@ -121,7 +104,7 @@
     align-items: center;
     justify-content: center;
     color: #fff;
-    font-size: 20px;
+    font-size: 22px;
     box-shadow: 0 4px 12px rgba(180, 80, 110, 0.5);
     transition: opacity 0.4s ease, transform 0.4s ease;
   }
@@ -137,19 +120,34 @@
     font-size: 14px;
     letter-spacing: 1px;
     animation: pulse 2s infinite;
-    z-index: 20;
   }
   @keyframes pulse { 0%,100%{opacity:.6} 50%{opacity:1} }
 
-  /* Конфетти и фейерверки */
   .confetti {
-    position: fixed; width: 8px; height: 14px;
-    top: 50%; left: 50%; z-index: 5;
-    pointer-events: none; border-radius: 2px;
+    position: fixed;
+    width: 8px;
+    height: 14px;
+    top: 50%;
+    left: 50%;
+    z-index: 5;
+    pointer-events: none;
+    border-radius: 2px;
   }
+
   .firework-particle {
-    position: fixed; width: 5px; height: 5px;
-    border-radius: 50%; pointer-events: none; z-index: 4;
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  @media (max-width: 400px) {
+    .envelope-wrapper { margin-top: 130px; }
+    .opened .letter { bottom: 120px; }
+    .letter { width: 270px; padding: 12px 15px; }
+    .letter p { font-size: 10.5px; }
   }
 </style>
 </head>
@@ -158,9 +156,9 @@
 <div class="envelope-wrapper" id="wrapper">
   <div class="envelope">
     <div class="letter">
-      <h1>Мамочке 💐</h1>
-      <p>Дорогая мама, в этот особенный день я хочу сказать тебе спасибо за твоё бесконечное тепло. Ты — моя тихая гавань в любом шторме, мой самый верный друг и ангел-хранитель. Твоя любовь согревает меня даже на расстоянии, а твоя мудрость помогает находить правильный путь.</p>
-      <p>Пусть каждый твой день будет наполнен радостью и улыбками. Желаю тебе крепкого здоровья, душевного спокойствия и чтобы глаза твои всегда сияли от счастья. Спасибо за жизнь, за поддержку и за то, что ты просто есть. С Днём матери!</p>
+      <h1>Кадерле әнием! 💐</h1>
+      <p>Кадерле әнием! Сине чын күңелдән Әниләр көне белән тәбрик итәм. Синең чиксез мәхәббәтең, йөрәк җылың һәм сабырлыгың өчен мең-мең рәхмәт. Тормышыбызда нинди генә авырлыклар очраса да, синең назлы сүзләрең һәм хәер-фатихаң безгә һәрвакыт көч һәм ышаныч бирә.</p>
+      <p>Сиңа ныклы сәламәтлек, озын гомер, күңел тынычлыгы һәм бәрәкәтле тормыш телим. Йөзеңнән беркайчан да шатлыклы елмаю китмәсен, һәр туар таң бары тик бәхетле хәбәрләр генә алып килсен. Без сине бик яратабыз!</p>
       <div class="heart">❤️</div>
     </div>
     <div class="pocket"></div>
@@ -169,37 +167,36 @@
   </div>
 </div>
 
-<div class="hint" id="hint">нажми на конверт</div>
+<div class="hint" id="hint">конвертны ачырга басыгыз</div>
 
 <script>
   const wrapper = document.getElementById('wrapper');
   const hint = document.getElementById('hint');
-
-  // Очень яркая и разнообразная палитра
-  const fireworkColors = ['#ff4757', '#ffa502', '#2ed573', '#1e90ff', '#ff6b81', '#eccc68', '#9c88ff', '#00d2d3', '#ff9ff3', '#f368e0', '#feca57'];
+  const colors = ['#f4a7c0', '#f7c6d9', '#e88aa8', '#fde2b8', '#c2577a', '#f9d9e3', '#ffd1dc', '#ffb347', '#87ceeb', '#ffd700', '#ff69b4'];
 
   function burstConfetti() {
     const rect = wrapper.getBoundingClientRect();
     const startX = rect.left + rect.width / 2;
     const startY = rect.top + rect.height * 0.3;
-    const colors = ['#f4a7c0', '#f7c6d9', '#e88aa8', '#fde2b8', '#c2577a', '#f9d9e3', '#ffd1dc', '#ffb347', '#87ceeb', '#ffd700', '#ff69b4'];
 
     for (let i = 0; i < 70; i++) {
       const piece = document.createElement('div');
       piece.className = 'confetti';
+      
       piece.style.left = startX + 'px';
       piece.style.top = startY + 'px';
       piece.style.background = colors[Math.floor(Math.random() * colors.length)];
       piece.style.width = (6 + Math.random() * 6) + 'px';
       piece.style.height = (8 + Math.random() * 8) + 'px';
       if (Math.random() > 0.5) piece.style.borderRadius = '50%';
+      
       document.body.appendChild(piece);
 
-      const angle = (Math.random() * 60 + 60) * (Math.PI / 180);
-      const startVelocity = 350 + Math.random() * 200;
+      const angle = (Math.random() * 60 + 60) * (Math.PI / 180); 
+      const startVelocity = 350 + Math.random() * 200; 
       const vx = Math.cos(angle) * startVelocity;
-      const vy = -Math.sin(angle) * startVelocity;
-      const windOffset = (Math.random() - 0.5) * 200;
+      const vy = -Math.sin(angle) * startVelocity; 
+      const windOffset = (Math.random() - 0.5) * 200; 
       const rotation = Math.random() * 360;
       const rotationSpeed = (Math.random() - 0.5) * 1080;
 
@@ -219,38 +216,32 @@
     }
   }
 
-  // Супер-фейерверк
   function launchFirework() {
-    const x = window.innerWidth * (0.1 + Math.random() * 0.8);
-    const y = window.innerHeight * (0.1 + Math.random() * 0.5);
-
-    // Увеличили количество частиц для одного взрыва
-    const particleCount = 30 + Math.floor(Math.random() * 20);
-
+    const x = window.innerWidth * (0.2 + Math.random() * 0.6);
+    const y = window.innerHeight * (0.1 + Math.random() * 0.4); 
+    const fireworkColor = colors[Math.floor(Math.random() * colors.length)];
+    const particleCount = 12 + Math.floor(Math.random() * 6);
+    
     for (let i = 0; i < particleCount; i++) {
       const particle = document.createElement('div');
       particle.className = 'firework-particle';
       particle.style.left = x + 'px';
       particle.style.top = y + 'px';
-
-      const color = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
-      particle.style.background = color;
-      particle.style.boxShadow = `0 0 8px ${color}, 0 0 15px ${color}`;
-
+      particle.style.background = fireworkColor;
+      particle.style.boxShadow = `0 0 6px ${fireworkColor}`; 
+      
       document.body.appendChild(particle);
 
       const angle = (i / particleCount) * Math.PI * 2;
-      const distance = 50 + Math.random() * 100; // Разлетаются еще шире
+      const distance = 30 + Math.random() * 50; 
       const dx = Math.cos(angle) * distance;
       const dy = Math.sin(angle) * distance;
 
       const animation = particle.animate([
         { transform: 'translate(0, 0) scale(1)', opacity: 1 },
-        { transform: `translate(${dx * 0.5}px, ${dy * 0.5}px) scale(1.5)`, opacity: 1, offset: 0.4 },
-        { transform: `translate(${dx}px, ${dy}px) scale(0.5)`, opacity: 0.8, offset: 0.7 },
-        { transform: `translate(${dx * 1.2}px, ${dy * 1.2}px) scale(0)`, opacity: 0 }
+        { transform: `translate(${dx}px, ${dy}px) scale(0.5)`, opacity: 0 }
       ], {
-        duration: 1000 + Math.random() * 600,
+        duration: 800 + Math.random() * 400, 
         easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
         fill: 'forwards'
       });
@@ -263,21 +254,21 @@
     if (wrapper.classList.contains('opened')) return;
     wrapper.classList.add('opened');
     hint.style.display = 'none';
-
-    // 1. Мгновенный запуск конфетти
+    
     burstConfetti();
 
-    // 2. Запускаем сразу несколько фейерверков одновременно (чтобы небо сразу озарилось)
-    launchFirework();
-    launchFirework();
-    launchFirework();
+    let fireworkCount = 0;
+    const maxFireworks = 8; 
 
-    // 3. Бесконечный салют (интервал сократили до 400мс!)
-    setInterval(() => {
-      // Каждый раз запускаем 1-2 фейерверка в случайных местах
+    const interval = setInterval(() => {
       launchFirework();
-      if (Math.random() > 0.5) launchFirework();
-    }, 400);
+      fireworkCount++;
+      if (fireworkCount >= maxFireworks) {
+        clearInterval(interval);
+      }
+    }, 1200); 
+    
+    setTimeout(launchFirework, 1500);
   });
 </script>
 
